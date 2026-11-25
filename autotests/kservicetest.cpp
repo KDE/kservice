@@ -124,6 +124,16 @@ void KServiceTest::initTestCase()
         mustUpdateKSycoca = true;
     }
 
+    const QString localizationTest = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + QLatin1String("/org.kde.localization.desktop");
+    if (!QFile::exists(localizationTest)) {
+        QVERIFY(QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation)));
+        const QString src = QFINDTESTDATA("org.kde.localization.desktop");
+        QVERIFY(!src.isEmpty());
+        QVERIFY2(QFile::copy(src, localizationTest), qPrintable(localizationTest));
+        qDebug() << "Created" << localizationTest;
+        mustUpdateKSycoca = true;
+    }
+
     if (mustUpdateKSycoca) {
         // Update ksycoca in ~/.qttest after creating the above
         runKBuildSycoca(true);
@@ -502,6 +512,50 @@ void KServiceTest::testUntranslatedNames()
     // Property access
     QCOMPARE(app->property<QString>(QStringLiteral("UntranslatedName")), name);
     QCOMPARE(app->property<QString>(QStringLiteral("UntranslatedGenericName")), genericName);
+}
+
+void KServiceTest::testLocalization()
+{
+    // The desktop file has OnlyShowIn=OnlyShowIn and NotShowIn[fr]=NotShowIn_fr
+    qputenv("XDG_CURRENT_DESKTOP", "OnlyShowIn:NotShowIn_fr");
+
+    KService::Ptr app = KService::serviceByDesktopName(QStringLiteral("org.kde.localization"));
+    QVERIFY(app);
+    QVERIFY(app->isValid());
+
+    // Keys that can be localized
+    QCOMPARE(app->name(), "Name_fr"_L1);
+    QCOMPARE(app->genericName(), "GenericName_fr"_L1);
+    QCOMPARE(app->comment(), "Comment_fr"_L1);
+    QCOMPARE(app->icon(), "Icon_fr"_L1);
+    QCOMPARE(app->keywords(), QStringList{u"Keywords_fr"_s});
+
+    // Keys that should never be localized
+    QVERIFY(app->isApplication());
+    QVERIFY(!app->noDisplay());
+    QVERIFY(!app->isDeleted());
+    QVERIFY(app->showInCurrentDesktop());
+    QVERIFY(!app->property<bool>(u"DBusActivatable"_s));
+    QCOMPARE(app->property<QString>(u"TryExec"_s), "true"_L1);
+    QCOMPARE(app->exec(), "Exec"_L1);
+    QCOMPARE(app->workingDirectory(), "Path"_L1);
+    QVERIFY(!app->terminal());
+    QCOMPARE(app->mimeTypes(), QStringList{u"text/plain"_s});
+    QCOMPARE(app->categories(), QStringList{u"Categories"_s});
+    QCOMPARE(app->supportedIntents(), QStringList{u"Implements"_s});
+    QCOMPARE(app->startupNotify(), std::optional(false));
+    QCOMPARE(app->property<QString>(u"StartupWMClass"_s), "StartupWMClass"_L1);
+    QCOMPARE(app->property<QString>(u"URL"_s), "URL"_L1);
+    QVERIFY(!app->runOnDiscreteGpu());
+    QVERIFY(!app->property<bool>(u"SingleMainWindow"_s));
+
+    // Actions should never be localized as well, but their name and icon are
+    QCOMPARE(app->actions().size(), 1);
+    auto action = app->actions()[0];
+    QCOMPARE(action.name(), "Action"_L1);
+    QCOMPARE(action.text(), "Action_Name_fr"_L1);
+    QCOMPARE(action.icon(), "Action_Icon_fr"_L1);
+    QCOMPARE(action.exec(), "Action_Exec"_L1);
 }
 
 void KServiceTest::testStartupNotify()
