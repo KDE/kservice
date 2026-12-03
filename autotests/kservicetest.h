@@ -49,6 +49,7 @@ private Q_SLOTS:
     void testRecursiveUpdate();
 
     void testIntents();
+    void testFormFactors();
 
 private:
     void runKBuildSycoca(bool noincremental = false);

@@ -296,6 +296,21 @@ public:
     bool showOnCurrentPlatform() const;
 
     /*!
+     * Returns whether the application should be shown on the current
+     * form factor (e.g. desktop, handset, tablet or mediacenter).
+     *
+     * This is controlled by the \c X-KDE-FormFactors key, a semicolon-separated
+     * list of form factors the application is intended for. If the key is not set,
+     * the application is shown on all form factors.
+     *
+     * The current form factors are taken from KRuntimePlatform::runtimePlatform().
+     * If it is not set, the current form factor is assumed to be \c desktop.
+     *
+     * \since 6.34
+     */
+    bool showOnCurrentFormFactor() const;
+
+    /*!
      * Returns the path to the documentation for this application.
      *
      * \since 4.2

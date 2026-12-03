@@ -620,4 +620,36 @@ void KServiceTest::testIntents()
     QCOMPARE(s3.supportedScopesForIntent(u"com.example.SchemeHandler"_s), QStringList({u"https"_s, u"http"_s}));
 }
 
+void KServiceTest::testFormFactors()
+{
+    QString fakeAppPath = KService::newServicePath(false, u"org.kde.formfactors"_s);
+    auto shownOn = [&fakeAppPath](const char *formFactors, const QByteArray &platform) {
+        qputenv("PLASMA_PLATFORM", platform);
+        KDesktopFile file(fakeAppPath);
+        KConfigGroup group = file.desktopGroup();
+        group.writeEntry("Name", "Foo");
+        group.writeEntry("Type", "Application");
+        if (formFactors) {
+            group.writeEntry("X-KDE-FormFactors", formFactors);
+        } else {
+            group.deleteEntry("X-KDE-FormFactors");
+        }
+        group.syncNow();
+        KService service(fakeAppPath);
+        return service.showOnCurrentFormFactor() && !service.noDisplay();
+    };
+
+    QVERIFY(shownOn(nullptr, "mediacenter"));
+    QVERIFY(shownOn("", "mediacenter"));
+    QVERIFY(shownOn("mediacenter", "mediacenter"));
+    QVERIFY(!shownOn("mediacenter", "desktop"));
+    QVERIFY(shownOn(" handset ; tablet ;", "tablet"));
+    QVERIFY(shownOn("mediacenter", "phone:mediacenter"));
+    QVERIFY(shownOn("desktop", ""));
+    QVERIFY(!shownOn("mediacenter", ""));
+
+    qunsetenv("PLASMA_PLATFORM");
+    QFile::remove(fakeAppPath);
+}
+
 #include "moc_kservicetest.cpp"
