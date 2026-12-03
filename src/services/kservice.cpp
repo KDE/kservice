@@ -21,6 +21,7 @@
 
 #include <KConfigGroup>
 #include <KDesktopFile>
+#include <KRuntimePlatform>
 #include <KShell>
 
 #include <QDebug>
@@ -521,6 +522,37 @@ bool KService::showOnCurrentPlatform() const
     return true;
 }
 
+bool KService::showOnCurrentFormFactor() const
+{
+    Q_D(const KService);
+
+    auto it = d->m_mapProps.constFind(QStringLiteral("X-KDE-FormFactors"));
+    if (it == d->m_mapProps.cend() || !it->isValid()) {
+        return true;
+    }
+
+    QString value = it->toString();
+    QList<QStringView> supported;
+    for (QStringView formFactor : QStringView(value).tokenize(u';', Qt::SkipEmptyParts)) {
+        formFactor = formFactor.trimmed();
+        if (!formFactor.isEmpty()) {
+            supported.append(formFactor);
+        }
+    }
+    if (supported.isEmpty()) {
+        return true;
+    }
+
+    QStringList current = KRuntimePlatform::runtimePlatform();
+    if (current.isEmpty()) {
+        return supported.contains(QStringView(u"desktop"));
+    }
+
+    return std::any_of(current.cbegin(), current.cend(), [&supported](const QString &formFactor) {
+        return supported.contains(QStringView(formFactor));
+    });
+}
+
 bool KService::noDisplay() const
 {
     if (property<bool>(QStringLiteral("NoDisplay"))) {
@@ -532,6 +564,10 @@ bool KService::noDisplay() const
     }
 
     if (!showOnCurrentPlatform()) {
+        return true;
+    }
+
+    if (!showOnCurrentFormFactor()) {
         return true;
     }
     return false;
