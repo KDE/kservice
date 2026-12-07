@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 11:49+0000\n"
-"PO-Revision-Date: 2008-05-30 17:29+0200\n"
-"Last-Translator: Mashrab Kuvatov <kmashrab@uni-bremen.de>\n"
+"PO-Revision-Date: 2026-12-06 17:43+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <floss-uz-l10n@googlegroups.com>\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
@@ -20,42 +20,39 @@ msgstr ""
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr "Mashrab Quvatov"
+msgstr "Mashrab Quvatov, Mirzobek Idiyev"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "kmashrab@uni-bremen.de"
+msgstr "kmashrab@uni-bremen.de, idiyevmh@gmail.com"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:90
-#, fuzzy, kde-format
-#| msgid "KBuildSycoca"
+#, kde-format
 msgctxt "application name"
 msgid "KBuildSycoca"
 msgstr "KBuildSycoca"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:92
-#, fuzzy, kde-format
-#| msgid "Rebuilds the system configuration cache."
+#, kde-format
 msgctxt "application description"
 msgid "Rebuilds the system configuration cache."
-msgstr "Tizimning moslash keshini qaytadan yaratadi."
+msgstr "Tizim moslamalari keşini qayta yaratadi."
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:94
 #, kde-format
 msgctxt "@info:credit"
 msgid "Copyright 1999-2014 KDE Developers"
-msgstr ""
+msgstr "Mualliflik huquqi 1999-2014 KDE işlab çiquvçilari"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:95
 #, kde-format
 msgctxt "@info:credit"
 msgid "David Faure"
-msgstr ""
+msgstr "David Faure"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:95 kbuildsycoca/kbuildsycoca_main.cpp:96
-#, fuzzy, kde-format
-#| msgid "Author"
+#, kde-format
 msgctxt "@info:credit"
 msgid "Author"
 msgstr "Muallif"
@@ -64,31 +61,31 @@ msgstr "Muallif"
 #, kde-format
 msgctxt "@info:credit"
 msgid "Waldo Bastian"
-msgstr ""
+msgstr "Waldo Bastian"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:102
 #, kde-format
 msgctxt "@info:shell command-line option"
 msgid "Disable incremental update, re-read everything"
-msgstr ""
+msgstr "Bosqiçma-bosqiç yangilaşni öçiriş, hammasini qayta öqiş"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:103
 #, kde-format
 msgctxt "@info:shell command-line option"
 msgid "Perform menu generation test run only"
-msgstr ""
+msgstr "Faqat menyu yaratiş sinovini bajariş"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:105
 #, kde-format
 msgctxt "@info:shell command-line option"
 msgid "Track menu id for debug purposes"
-msgstr ""
+msgstr "Sozlaş maqsadida menyu ID sini kuzatiş"
 
 #: kbuildsycoca/kbuildsycoca_main.cpp:107
 #, kde-format
 msgctxt "@info:shell command-line option"
 msgid "Switch QStandardPaths to test mode, for unit tests only"
-msgstr ""
+msgstr "QStandardPaths ni sinov rejimiga ötkaziş, faqat birlik testlari uçun"
 
 #, fuzzy
 #~| msgid "Disable checking files (dangerous)"
