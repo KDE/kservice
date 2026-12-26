@@ -8,11 +8,11 @@
 #ifndef KSYCOCAFACTORY_H
 #define KSYCOCAFACTORY_H
 
+#include "ksycocaentry.h"
 #include "ksycocaresourcelist_p.h"
 #include <QStandardPaths>
-#include <ksycocaentry.h>
 
-#include <ksycoca.h> // for KSycoca::self()
+#include "ksycoca.h" // for KSycoca::self()
 
 #include <memory>
 

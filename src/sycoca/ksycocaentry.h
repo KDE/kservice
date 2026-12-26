@@ -8,8 +8,8 @@
 #ifndef KSYCOCAENTRY_H
 #define KSYCOCAENTRY_H
 
+#include "ksycocatype.h"
 #include <kservice_export.h>
-#include <ksycocatype.h>
 
 #include <QDataStream>
 #include <QExplicitlySharedDataPointer>

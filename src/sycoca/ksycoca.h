@@ -10,8 +10,8 @@
 #ifndef KSYCOCA_H
 #define KSYCOCA_H
 
+#include "ksycocatype.h"
 #include <kservice_export.h>
-#include <ksycocatype.h>
 
 #include <QObject>
 #include <QStringList>

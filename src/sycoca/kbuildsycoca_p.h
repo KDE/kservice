@@ -10,8 +10,8 @@
 
 #include "kbuildsycocainterface_p.h"
 
+#include "ksycoca.h"
 #include <kservice.h>
-#include <ksycoca.h>
 
 #include "vfolder_menu_p.h"
 

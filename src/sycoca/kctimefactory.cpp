@@ -6,10 +6,10 @@
 */
 
 #include "kctimefactory_p.h"
+#include "ksycoca.h"
+#include "ksycocatype.h"
+#include "ksycocautils_p.h"
 #include "sycocadebug.h"
-#include <ksycoca.h>
-#include <ksycocatype.h>
-#include <ksycocautils_p.h>
 
 #include <assert.h>
 

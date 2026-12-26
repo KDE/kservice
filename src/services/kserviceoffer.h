@@ -9,7 +9,7 @@
 #ifndef KSERVICEOFFER_H
 #define KSERVICEOFFER_H
 
-#include <kservice.h>
+#include "kservice.h"
 
 #include <memory>
 

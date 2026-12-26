@@ -13,7 +13,7 @@
 
 #include <QTest>
 
-#include <../src/services/kserviceutil_p.h> // for KServiceUtilPrivate
+#include "../src/services/kserviceutil_p.h" // for KServiceUtilPrivate
 #include <KConfig>
 #include <KConfigGroup>
 #include <KDesktopFile>

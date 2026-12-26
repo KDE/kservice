@@ -31,7 +31,7 @@
 #include <kservice.h>
 #include <kservicegroup.h>
 
-#include <kmemfile_p.h>
+#include "kmemfile_p.h"
 
 #include <QLockFile>
 #include <QStandardPaths>

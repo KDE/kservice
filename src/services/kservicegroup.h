@@ -8,7 +8,7 @@
 #ifndef KSERVICEGROUP_H
 #define KSERVICEGROUP_H
 
-#include <kservice.h>
+#include "kservice.h"
 #include <kservice_export.h>
 
 class KBuildServiceGroupFactory;

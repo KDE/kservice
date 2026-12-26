@@ -11,10 +11,10 @@
 #define KSERVICE_H
 
 #include "kserviceaction.h"
+#include "kserviceconversioncheck_p.h"
 #include <QCoreApplication>
 #include <QStringList>
 #include <QVariant>
-#include <kserviceconversioncheck_p.h>
 #include <ksycocaentry.h>
 
 #include <optional>

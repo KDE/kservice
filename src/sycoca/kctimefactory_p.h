@@ -8,8 +8,8 @@
 #ifndef KCTIME_FACTORY_H
 #define KCTIME_FACTORY_H
 
+#include "ksycocafactory_p.h"
 #include <QHash>
-#include <ksycocafactory_p.h>
 
 /*!
  * Simple dict for associating a timestamp with each file in ksycoca

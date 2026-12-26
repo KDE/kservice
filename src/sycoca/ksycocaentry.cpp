@@ -6,9 +6,9 @@
 */
 
 #include "ksycocaentry.h"
+#include "ksycoca.h"
 #include "ksycocaentry_p.h"
 #include <QIODevice>
-#include <ksycoca.h>
 
 KSycocaEntryPrivate::KSycocaEntryPrivate(QDataStream &_str, int iOffset)
     : offset(iOffset)

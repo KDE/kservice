@@ -9,8 +9,8 @@
 #ifndef KAPPLICATIONTRADER_H
 #define KAPPLICATIONTRADER_H
 
+#include "kservice.h"
 #include <functional>
-#include <kservice.h>
 
 /*!
  * \namespace KApplicationTrader

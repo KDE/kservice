@@ -8,10 +8,10 @@
 #ifndef KSERVICEACTION_H
 #define KSERVICEACTION_H
 
+#include "kserviceconversioncheck_p.h"
 #include <QSharedDataPointer>
 #include <QVariant>
 #include <kservice_export.h>
-#include <kserviceconversioncheck_p.h>
 class QVariant;
 class KServiceActionPrivate;
 class KService;
