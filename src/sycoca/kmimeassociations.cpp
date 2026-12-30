@@ -73,7 +73,7 @@ QStringList KMimeAssociations::mimeAppsDirs()
 
 void KMimeAssociations::parseAllMimeAppsList()
 {
-    int basePreference = 1000; // start high :)
+    int basePreference = 10000; // start high, each inheritance level subtracts 1000
     const QStringList files = KMimeAssociations::mimeAppsFiles();
     // Global first, then local
     auto it = files.crbegin();

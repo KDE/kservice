@@ -155,6 +155,8 @@ void KBuildServiceFactory::collectInheritedServices(const QString &mimeTypeName,
             if (!m_offerHash.hasRemovedOffer(mimeTypeName, serviceOffer.service())) {
                 KServiceOffer offer(serviceOffer);
                 offer.setMimeTypeInheritanceLevel(offer.mimeTypeInheritanceLevel() + 1);
+                // Never let an inherited preference beat one set directly for this MIME type
+                offer.setPreference(std::max(1, offer.preference() - 1000));
                 // qCDebug(SYCOCA) << "INHERITANCE: Adding service" << (*itserv).service()->entryPath() << "to" << mimeTypeName << "mimeTypeInheritanceLevel="
                 // << mimeTypeInheritanceLevel;
                 m_offerHash.addServiceOffer(mimeTypeName, offer);
